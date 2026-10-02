@@ -1,50 +1,55 @@
 # Mini-Transformer em RISC-V
 
-Projeto da UC **Introdução à Arquitetura de Computadores (IAC)** — IST.
+Projetos desenvolvidos no âmbito da unidade curricular de **Introdução à Arquitetura de Computadores** do Instituto Superior Técnico, no ano letivo 2025/2026. O trabalho explora operações sobre vetores, a construção de um Mini-Transformer em Assembly RISC-V e a implementação de circuitos digitais no Logisim.
 
-Implementação de um **Mini-Transformer** simplificado, inspirado no mecanismo de atenção do artigo *Attention Is All You Need* (Vaswani et al., 2017). O objetivo é compreender na prática como funcionam os mecanismos centrais por trás de modelos como o ChatGPT.
+## Projetos
 
-## Estado atual do projeto
+### Projeto 1 — Operações sobre vetores
 
-- **Parte 1**: Concluído e submetido  
-- **Parte 2**: Em desenvolvimento (não publicado)  
-- **Parte 3** (Acelerador em hardware): Ainda não iniciado
+Implementação, em Assembly RISC-V, de três operações reutilizadas no projeto seguinte:
 
-**Apenas o Projeto 1 está disponível neste repositório.**
+- `select`: valida um índice e seleciona um elemento de um vetor;
+- `argmax`: devolve o índice do maior elemento, escolhendo o menor índice em caso de empate;
+- `dot`: calcula o produto interno de dois vetores e deteta situações de overflow.
 
-## Projeto 1 — Operações Fundamentais
+Os programas e exemplos de teste estão em `proj1/P1_skeleton_v1.1/`.
 
-Implementação em Assembly RISC-V (com extensão M) das seguintes funções:
+### Projeto 2 — Mini-Transformer
 
-- `select` — Seleção de elemento num vetor
-- `argmax` — Índice do maior elemento (menor índice em caso de empate)
-- `dot` — Produto interno entre dois vetores (com deteção de overflow)
+Pipeline em Assembly RISC-V que prevê o próximo token de uma sequência. O programa lê o vocabulário, os embeddings, a entrada e as matrizes de pesos; converte os tokens em embeddings; calcula as matrizes Q, K e V; avalia os scores de atenção; seleciona o vetor relevante e compara-o com os embeddings do vocabulário para escolher uma previsão.
 
-Estas funções são a base para o mecanismo de atenção que será implementado no Projeto 2.
+O código e os ficheiros de dados estão em `proj2/P2_skeleton/`. A previsão é apresentada na saída do simulador.
 
-### Tecnologias
-- Assembly RISC-V (RV32IM)
-- Simulador **Ripes**
-- Extensão de multiplicação (M)
+### Projeto 3 — Circuitos digitais
 
-## Como executar (Ripes)
+Circuitos desenvolvidos no Logisim Evolution, acompanhados por ficheiros de apoio, em `proj3/`. O projeto aborda a implementação em hardware de operações relacionadas com o Mini-Transformer.
 
-1. Abrir o Ripes
-2. Carregar o ficheiro `.s` correspondente
-3. Configurar os registos de entrada (`a1`, `a2`, `a3`)
-4. Executar e verificar os valores de retorno em `a0` e `a1`
+## Estrutura
 
-## Objetivos de aprendizagem
+```text
+proj1/P1_skeleton_v1.1/  Operações select, argmax e dot
+proj2/P2_skeleton/      Mini-Transformer e ficheiros de entrada
+proj3/                  Circuitos Logisim e ficheiros de apoio
+```
 
-- Manipulação eficiente de vetores em Assembly
-- Gestão de ponteiros e memória
-- Controlo de fluxo e deteção de erros
-- Preparação para implementação de um mecanismo de atenção simplificado
+## Como executar
 
----
+### Assembly RISC-V
 
-**Nota importante**
+Use o simulador **Ripes** com suporte para RISC-V de 32 bits e extensão M. Abra cada ficheiro `.s` do Projeto 1 individualmente. Para o Projeto 2, abra `proj2/P2_skeleton/p2.s` e execute o programa com essa pasta como diretório de trabalho, para que os ficheiros `.txt` sejam encontrados.
 
-Este repositório contém **apenas** a parte 1. O código das partes 2 e 3 **não será** publicado enquanto não forem avaliadas, para evitar qualquer problema com regras de plágio ou avaliação da UC.
+O Projeto 2 depende de `vocab.txt`, `embeddings.txt`, `input.txt`, `W_Q.txt`, `W_K.txt` e `W_V.txt`. Os formatos da entrada e dos ficheiros de dados devem ser mantidos de acordo com os exemplos incluídos.
 
----
+### Logisim
+
+Abra os ficheiros de circuito da pasta `proj3/` com **Logisim Evolution**. O ficheiro `p.circ` foi criado com a versão 4.1.0.
+
+## Tecnologias
+
+- Assembly RISC-V (32 bits, extensão M)
+- Ripes
+- Logisim Evolution
+
+## Nota
+
+Este repositório reúne os ficheiros dos projetos académicos e os respetivos materiais de teste. Os enunciados completos e os ficheiros de dados originais são disponibilizados pela unidade curricular.
